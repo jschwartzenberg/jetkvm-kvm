@@ -859,6 +859,7 @@ func onSessionConnected(session *Session) {
 	if session.AudioTrack != nil && effectiveAudioEnabled() {
 		startAudio(session.AudioTrack)
 	}
+	acquireVideoStream("webrtc")
 }
 
 func onLastSessionDisconnected() {
@@ -869,4 +870,5 @@ func onLastSessionDisconnected() {
 	stopNativeVideo()
 	_ = applyHostDisplayAdvertisement("last_session_disconnected")
 	startVideoSleepModeTicker()
+	releaseVideoStream("webrtc")
 }
