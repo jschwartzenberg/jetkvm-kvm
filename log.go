@@ -35,6 +35,7 @@ var (
 	usbLogger       = logging.GetSubsystemLogger("usb")
 	tailscaleLogger = logging.GetSubsystemLogger("tailscale")
 	apiLogger       = logging.GetSubsystemLogger("api")
+	vncLogger       = logging.GetSubsystemLogger("vnc")
 	// external components
 	ginLogger = logging.GetSubsystemLogger("gin")
 )

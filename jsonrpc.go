@@ -1688,4 +1688,6 @@ var rpcHandlers = map[string]RPCHandler{
 	"setPersonControl":           {Func: rpcSetPersonControl, Params: []string{"held"}, Role: APIRoleWebUI},
 	"createApiToken":             {Func: rpcCreateAPIToken, Params: []string{"name", "role", "client"}, OptionalParams: []string{"expiresInDays"}, Role: APIRoleWebUI},
 	"revokeApiToken":             {Func: rpcRevokeAPIToken, Params: []string{"id"}, Role: APIRoleWebUI},
+	"getVNCConfig":               {Func: rpcGetVNCConfig},
+	"setVNCConfig":               {Func: rpcSetVNCConfig, Params: []string{"config"}},
 }
