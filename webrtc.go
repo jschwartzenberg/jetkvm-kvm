@@ -867,7 +867,17 @@ func onSessionConnected(session *Session) {
 	if session.AudioTrack != nil && effectiveAudioEnabled() {
 		startAudio(session.AudioTrack)
 	}
-	acquireVideoStream("webrtc")
+
+	codec := 0
+	if session != nil && session.codecMimeType == webrtc.MimeTypeH265 {
+		codec = 1
+	}
+	// acquireVideoStreamWithCodec sets the codec only when this is the
+	// first consumer (i.e. it would call VideoStart). If VNC is already
+	// running, the codec it pinned (H.264) stays in effect — this is
+	// the desired behaviour because resolveCodec forces H.264 on the
+	// browser side whenever VNC is enabled.
+	acquireVideoStreamWithCodec("webrtc", codec)
 }
 
 func onLastSessionDisconnected() {
