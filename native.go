@@ -39,8 +39,8 @@ func initNative(systemVersion *semver.Version, appVersion *semver.Version) {
 			lastVideoState = state
 			triggerVideoStateUpdate()
 			requestDisplayUpdate(false, "video_state_changed")
-			if vncServer != nil && state.Width > 0 && state.Height > 0 {
-				vncServer.notifyResolutionChange(uint16(state.Width), uint16(state.Height))
+			if srv := loadVNCServer(); srv != nil && state.Width > 0 && state.Height > 0 {
+				srv.notifyResolutionChange(uint16(state.Width), uint16(state.Height))
 			}
 		},
 		OnIndevEvent: func(event string) {
@@ -82,8 +82,8 @@ func initNative(systemVersion *semver.Version, appVersion *semver.Version) {
 			if err := session.writeVideoFrame(videoClockHardware, frame, pts); err != nil {
 				nativeLogger.Warn().Err(err).Msg("error writing sample")
 			}
-			if vncServer != nil {
-				vncServer.WriteFrame(frame, pts)
+			if srv := loadVNCServer(); srv != nil {
+				srv.WriteFrame(frame, pts)
 			}
 		},
 		GetSessionInfo: func() diagnostics.SessionInfo {
